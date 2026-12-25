@@ -22,17 +22,26 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Extract project ZIP
+      - name: Find and extract ZIP
         run: |
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: Project ZIP not found in repository root"
+            ls -la
+            exit 1
+          fi
           mkdir jarvis-src
-          unzip -q JARVIS_AI_Android_Starter.zip -d jarvis-src
+          unzip -q "$ZIP_FILE" -d jarvis-src
+          find jarvis-src -name settings.gradle.kts
 
       - name: Build APK
-        working-directory: jarvis-src
-        run: gradle assembleDebug
+        run: |
+          PROJECT=$(dirname "$(find jarvis-src -name settings.gradle.kts | head -n 1)")
+          cd "$PROJECT"
+          gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: JARVIS-AI-APK
-          path: jarvis-src/app/build/outputs/apk/debug/app-debug.apk
+          path: jarvis-src/**/app/build/outputs/apk/debug/app-debug.apk
