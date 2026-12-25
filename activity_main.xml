@@ -1,0 +1,77 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#07111F">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="J.A.R.V.I.S."
+        android:textColor="#55C5FF"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingTop="18dp"/>
+    <TextView
+        android:id="@+id/status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SYSTEM ONLINE • STARTER BUILD"
+        android:textColor="#A9C7DD"
+        android:textSize="12sp"
+        android:gravity="center"
+        android:padding="10dp"/>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <TextView
+            android:id="@+id/conversation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="JARVIS: Hello. Tap the microphone and speak in your language.\n"
+            android:textColor="#EAF6FF"
+            android:textSize="17sp"
+            android:padding="14dp"
+            android:background="#102238"/>
+    </ScrollView>
+    <EditText
+        android:id="@+id/input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Type a command..."
+        android:hintTextColor="#8198AA"
+        android:textColor="#FFFFFF"
+        android:singleLine="true"
+        android:padding="12dp"
+        android:backgroundTint="#36B7FF"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingTop="10dp">
+        <Button
+            android:id="@+id/micButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🎙 SPEAK"/>
+        <Button
+            android:id="@+id/sendButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="SEND"/>
+    </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Mic permission is used only when you tap SPEAK. Always-on wake word is not included yet."
+        android:textColor="#8198AA"
+        android:textSize="11sp"
+        android:gravity="center"
+        android:paddingTop="10dp"/>
+</LinearLayout>
